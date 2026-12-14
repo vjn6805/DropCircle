@@ -19,16 +19,16 @@ function InviteCard() {
         data-qr-flash
         className="pointer-events-none absolute -inset-1 rounded-[8px] border border-lime opacity-0"
       />
-      <div className="rounded-[6px] bg-paper px-2 pb-1.5 pt-2 text-ink sm:px-2.5">
+      <div className="rounded-[5px] border border-ink/10 bg-white px-2 pb-1.5 pt-2 text-ink sm:px-2.5">
         <div className="mb-1.5 flex items-center justify-between gap-2">
-          <span className="font-mono text-[0.5rem] uppercase tracking-[0.09em] text-ink/50 sm:text-[0.5625rem]">
-            scan to join
+          <span className="font-display text-[0.5rem] font-medium leading-none text-ink/50 sm:text-[0.5625rem]">
+            Scan to join
           </span>
           <span aria-hidden="true" className="h-1 w-1 rounded-full bg-lime" />
         </div>
         <QrMark className="block h-auto w-full text-ink" />
-        <p className="mt-1.5 text-center font-mono text-[0.4375rem] leading-tight text-ink/45 sm:text-[0.5rem]">
-          sample code · not scannable
+        <p className="mt-1.5 text-center font-display text-[0.4375rem] leading-tight text-ink/40 sm:text-[0.5rem]">
+          Sample code, not scannable
         </p>
       </div>
 
@@ -52,15 +52,17 @@ function InviteCard() {
 function LaptopScreen() {
   return (
     <div className="relative">
-      <div className="flex items-center justify-between gap-2 border-b border-white/8 px-2.5 py-[0.4375rem] sm:px-3 sm:py-2">
+      <div className="flex items-center justify-between gap-2 border-b border-ink/10 px-2.5 py-[0.4375rem] sm:px-3 sm:py-2">
         <div className="flex min-w-0 items-center gap-1.5">
           <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-lime" />
-          <span className="truncate font-display text-[11px] font-semibold leading-none tracking-tight text-paper sm:text-[12px]">
+          <span className="truncate font-display text-[11px] font-semibold leading-none tracking-tight text-ink sm:text-[12px]">
             Design studio
           </span>
-          <span className="tag-xs hidden shrink-0 text-paper/35 sm:inline">cs-204</span>
+          <span className="hidden shrink-0 font-display text-[9.5px] leading-none text-ink/35 sm:inline">
+            cs-204
+          </span>
         </div>
-        <span className="tag-xs inline-flex shrink-0 items-center gap-1 rounded-full border border-lime/25 px-1.5 py-0.5 text-lime">
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-ink/12 px-1.5 py-0.5 font-display text-[9.5px] leading-none text-ink/55">
           <Timer aria-hidden="true" strokeWidth={2} className="h-2.5 w-2.5" />
           1h 52m
         </span>
@@ -71,7 +73,9 @@ function LaptopScreen() {
 
         <div className="flex min-w-0 flex-col">
           <div className="mb-1.5 flex items-center justify-between gap-2">
-            <span className="tag-xs truncate text-paper/40">in the room</span>
+            <span className="truncate font-display text-[9.5px] leading-none text-ink/40">
+              In the room
+            </span>
             <AvatarStack className="hidden sm:flex" />
           </div>
 
@@ -96,8 +100,8 @@ function LaptopScreen() {
 function Laptop() {
   return (
     <div data-hero-device="laptop" className="relative z-20">
-      <div className="rounded-t-[10px] border border-white/12 bg-[#0b1420] p-[5px] shadow-[0_44px_70px_-38px_rgba(16,24,39,0.85)] sm:p-1.5">
-        <div className="relative overflow-hidden rounded-[5px] bg-ink-2">
+      <div className="rounded-t-[11px] border border-white/10 bg-ink p-[7px] shadow-[0_40px_64px_-34px_rgba(16,24,39,0.8)] sm:p-2">
+        <div className="relative overflow-hidden rounded-[3px] bg-screen shadow-[0_0_0_1px_rgba(16,24,39,0.35)]">
           <LaptopScreen />
         </div>
       </div>
@@ -114,8 +118,8 @@ function ScanScreen() {
   return (
     <div className="relative aspect-[9/17] overflow-hidden bg-[#070d14]">
       <div className="flex items-center justify-between px-2 pt-3.5">
-        <span className="font-mono text-[0.375rem] uppercase tracking-[0.14em] text-paper/40">
-          camera
+        <span className="font-display text-[0.375rem] font-medium leading-none text-paper/50">
+          Camera
         </span>
         <span aria-hidden="true" className="h-1 w-1 rounded-full bg-paper/25" />
       </div>
@@ -143,7 +147,7 @@ function ScanScreen() {
         ))}
       </div>
 
-      <p className="mt-3 px-2 text-center font-mono text-[0.4375rem] leading-snug text-paper/55">
+      <p className="mt-3 px-2 text-center font-display text-[0.4375rem] leading-snug text-paper/55">
         Hold over the code on screen
       </p>
 
@@ -162,24 +166,24 @@ function ScanScreen() {
 
 function JoinedScreen() {
   return (
-    <div className="flex aspect-[9/17] flex-col px-2 pb-2 pt-3.5">
+    <div className="flex aspect-[9/17] flex-col bg-screen px-2 pb-2 pt-3.5">
       <div className="mb-2 flex items-center justify-between">
-        <span className="font-mono text-[0.375rem] uppercase tracking-[0.12em] text-paper/45">
-          dropcircle
+        <span className="font-display text-[0.4375rem] font-semibold leading-none tracking-[-0.01em] text-ink/60">
+          DropCircle
         </span>
-        <span className="font-mono text-[0.4375rem] text-lime">1h 52m</span>
+        <span className="font-display text-[0.4375rem] leading-none text-ink/45">1h 52m left</span>
       </div>
 
       <div data-hero-joined className="mb-2 flex items-center gap-1.5 opacity-0">
-        <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-lime text-ink">
+        <span className="flex h-[16px] w-[16px] shrink-0 items-center justify-center rounded-full bg-lime text-ink">
           <Check aria-hidden="true" strokeWidth={3.5} className="h-2.5 w-2.5" />
         </span>
-        <span className="font-display text-[0.625rem] font-semibold leading-none text-paper">
+        <span className="font-display text-[0.625rem] font-semibold leading-none text-ink">
           You are in
         </span>
       </div>
 
-      <p className="mb-1.5 font-display text-[0.5625rem] font-semibold leading-tight text-paper/85">
+      <p className="mb-1.5 font-display text-[0.5625rem] font-semibold leading-tight text-ink/85">
         Design studio
       </p>
 
@@ -189,14 +193,14 @@ function JoinedScreen() {
             key={peer.initials}
             initials={peer.initials}
             tone={peer.tone}
-            className={`h-[13px] w-[13px] text-[6px] ring-1 ring-ink-2 ${index ? "-ml-1" : ""}`}
+            className={`h-[13px] w-[13px] text-[6px] ring-1 ring-screen ${index ? "-ml-1" : ""}`}
           />
         ))}
-        <span className="ml-1 font-mono text-[0.375rem] text-paper/45">5 here</span>
+        <span className="ml-1 font-display text-[0.375rem] text-ink/45">5 here</span>
       </div>
 
-      <p className="mb-1 mt-auto font-mono text-[0.375rem] uppercase tracking-[0.1em] text-paper/35">
-        shared
+      <p className="mb-1 mt-auto font-display text-[0.375rem] font-medium leading-none text-ink/35">
+        Shared
       </p>
       <div className="space-y-1">
         <FileRow name="user-research.pdf" size="2.4 MB" />

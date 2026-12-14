@@ -9,6 +9,11 @@
   --color-blue: #5b8cff;
   --color-lime: #b9f36a;
 
+  /* Product screen surfaces: the app is the same warm paper world as the site. */
+  --color-screen: #fbfbf8;
+  --color-screen-2: #f3f4ee;
+  --color-screen-3: #eceee6;
+
   --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -240,6 +245,23 @@
     background-color: color-mix(in srgb, #0b1420 55%, var(--color-ink-2));
     border: 1px solid color-mix(in srgb, #ffffff 7%, transparent);
     border-radius: 8px;
+  }
+
+  /* The product screen. Light, so it belongs to the same paper world. */
+  .screen {
+    background-color: var(--color-screen);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent);
+    border-radius: 12px;
+    color: var(--color-ink);
+    box-shadow:
+      0 44px 84px -50px rgba(16, 24, 39, 0.55),
+      0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  }
+
+  .screen-sunken {
+    background-color: var(--color-screen-2);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 9%, transparent);
+    border-radius: 7px;
   }
 
   .chip {

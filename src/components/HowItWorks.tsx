@@ -6,7 +6,7 @@ import { Avatar, FileRow, NoteBlock, PollBlock } from "./RoomMocks";
 
 function Frame({ children, label }: { children: ReactNode; label: string }) {
   return (
-    <div className="room relative overflow-hidden p-4 sm:p-5" role="img" aria-label={label}>
+    <div className="screen relative overflow-hidden p-4 sm:p-5" role="img" aria-label={label}>
       {children}
     </div>
   );
@@ -15,18 +15,20 @@ function Frame({ children, label }: { children: ReactNode; label: string }) {
 function CreateVisual() {
   return (
     <Frame label="Mock panel for creating a circle with a name, a lifetime and a participant limit.">
-      <p className="tag-xs mb-3 text-paper/40">new circle</p>
-      <div className="room-sunken px-3 py-2.5">
-        <p className="tag-xs mb-1 text-paper/35">room name</p>
-        <p className="font-display text-sm font-medium text-paper">Design studio</p>
+      <p className="font-display text-[10.5px] font-medium text-ink/45">New circle</p>
+      <div className="screen-sunken mt-2 px-3 py-2.5">
+        <p className="font-display text-[9.5px] leading-none text-ink/40">Room name</p>
+        <p className="mt-1 font-display text-sm font-medium text-ink">Design studio</p>
       </div>
-      <p className="tag-xs mb-2 mt-4 text-paper/35">stays open for</p>
+      <p className="mb-2 mt-4 font-display text-[9.5px] leading-none text-ink/40">Stays open for</p>
       <div className="flex flex-wrap gap-1.5">
         {["2 hours", "24 hours", "7 days"].map((option, index) => (
           <span
             key={option}
-            className={`tag-xs rounded-full border px-2.5 py-1 ${
-              index === 0 ? "border-lime bg-lime text-ink" : "border-white/12 text-paper/50"
+            className={`rounded-full border px-2.5 py-1 font-display text-[10px] leading-none ${
+              index === 0
+                ? "border-ink bg-ink text-paper"
+                : "border-ink/15 text-ink/50"
             }`}
           >
             {option}
@@ -34,8 +36,8 @@ function CreateVisual() {
         ))}
       </div>
       <div className="mt-5 flex items-center justify-between">
-        <span className="tag-xs text-paper/40">up to 5 people</span>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-paper px-3 py-1.5 font-display text-[11px] font-semibold text-ink">
+        <span className="font-display text-[10px] text-ink/45">Up to 5 people</span>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 font-display text-[11px] font-semibold leading-none text-paper">
           Create circle
         </span>
       </div>
@@ -47,23 +49,37 @@ function QrVisual() {
   return (
     <Frame label="Mock panel showing a sample QR code with scan corners.">
       <div className="flex items-center justify-between">
-        <p className="tag-xs text-paper/40">scan to join</p>
-        <span className="tag-xs inline-flex items-center gap-1 text-lime">
+        <p className="font-display text-[10.5px] font-medium text-ink/45">Scan to join</p>
+        <span className="inline-flex items-center gap-1.5 font-display text-[10px] text-ink/40">
           <QrCode aria-hidden="true" strokeWidth={2} className="h-3 w-3" />
           on screen
         </span>
       </div>
       <div className="mx-auto mt-4 w-[58%] max-w-[10rem]">
-        <div className="relative rounded-lg bg-paper p-2.5 text-ink">
+        <div className="relative rounded-[6px] border border-ink/10 bg-white p-2.5 text-ink">
           <QrMark className="block h-auto w-full" />
-          <span className="pointer-events-none absolute -left-1 -top-1 h-4 w-4 border-l-2 border-t-2 border-lime" aria-hidden="true" />
-          <span className="pointer-events-none absolute -right-1 -top-1 h-4 w-4 border-r-2 border-t-2 border-lime" aria-hidden="true" />
-          <span className="pointer-events-none absolute -bottom-1 -left-1 h-4 w-4 border-b-2 border-l-2 border-lime" aria-hidden="true" />
-          <span className="pointer-events-none absolute -bottom-1 -right-1 h-4 w-4 border-b-2 border-r-2 border-lime" aria-hidden="true" />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-1 -top-1 h-4 w-4 border-l-2 border-t-2 border-lime"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-1 -top-1 h-4 w-4 border-r-2 border-t-2 border-lime"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-1 -left-1 h-4 w-4 border-b-2 border-l-2 border-lime"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-1 -right-1 h-4 w-4 border-b-2 border-r-2 border-lime"
+          />
         </div>
       </div>
-      <p className="tag-xs mt-4 text-center text-paper/45">dropcircle.app/c/cs-204</p>
-      <p className="tag-xs mt-1 text-center text-paper/30">sample code · not scannable</p>
+      <p className="mt-4 text-center font-display text-[10px] text-ink/45">dropcircle.app/c/cs-204</p>
+      <p className="mt-1 text-center font-display text-[9.5px] text-ink/35">
+        Sample code, not scannable
+      </p>
     </Frame>
   );
 }
@@ -73,31 +89,31 @@ function JoinVisual() {
   return (
     <Frame label="Mock panel listing five participants who joined the circle.">
       <div className="mb-3 flex items-center justify-between">
-        <p className="tag-xs text-paper/40">joining</p>
-        <span className="tag-xs text-lime">5 of 5</span>
+        <p className="font-display text-[10.5px] font-medium text-ink/45">Joining</p>
+        <span className="font-display text-[10px] tabular-nums text-ink/40">5 of 5</span>
       </div>
-      <ul className="space-y-2">
+      <ul className="space-y-1.5">
         {people.map((person, index) => (
           <li
             key={person}
-            className="flex items-center gap-2 rounded-md border border-white/8 bg-white/[0.04] px-2 py-1.5"
+            className="flex items-center gap-2 rounded-[5px] border border-ink/8 bg-screen-2 px-2 py-1.5"
           >
             <Avatar
               initials={person.slice(0, 1)}
-              tone={index % 2 ? "lime" : "blue"}
+              tone={index === 0 ? "lime" : "paper"}
               className="h-5 w-5 text-[8px]"
             />
-            <span className="text-[11px] text-paper/85">{person}</span>
-            <span className="ml-auto inline-flex items-center gap-1 text-[9px] text-lime">
+            <span className="font-display text-[11px] text-ink/80">{person}</span>
+            <span className="ml-auto inline-flex items-center gap-1 font-display text-[9.5px] text-ink/50">
               <Check aria-hidden="true" strokeWidth={3} className="h-3 w-3" />
               in
             </span>
           </li>
         ))}
       </ul>
-      <p className="tag-xs mt-3 flex items-center gap-1.5 text-paper/35">
+      <p className="mt-3 flex items-center gap-1.5 font-display text-[10px] text-ink/40">
         <Users aria-hidden="true" strokeWidth={2} className="h-3 w-3" />
-        no account needed
+        No account needed
       </p>
     </Frame>
   );
@@ -107,17 +123,17 @@ function ShareVisual() {
   return (
     <Frame label="Mock panel with a file, a note and a poll added to the room.">
       <div className="mb-3 flex items-center justify-between">
-        <p className="tag-xs text-paper/40">just added</p>
-        <span className="tag-xs text-paper/30">everyone sees it</span>
+        <p className="font-display text-[10.5px] font-medium text-ink/45">Just added</p>
+        <span className="font-display text-[10px] text-ink/35">everyone sees it</span>
       </div>
       <div className="space-y-2">
         <FileRow kind="img" name="site-photos.zip" size="18.2 MB" />
         <NoteBlock />
         <PollBlock />
       </div>
-      <div className="mt-3 flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5">
-        <span className="tag-xs text-paper/35">Add to this circle</span>
-        <span className="ml-auto h-1.5 w-1.5 rounded-full bg-lime/70" aria-hidden="true" />
+      <div className="mt-3 flex items-center gap-2 rounded-full border border-ink/12 px-3 py-1.5">
+        <span className="font-display text-[10px] text-ink/35">Add to this circle</span>
+        <span aria-hidden="true" className="ml-auto h-1.5 w-1.5 rounded-full bg-ink/40" />
       </div>
     </Frame>
   );
