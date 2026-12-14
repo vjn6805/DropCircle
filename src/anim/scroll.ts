@@ -79,19 +79,26 @@ export function initScrollStory(root: HTMLElement) {
         const stepElements = Array.from(hiw.querySelectorAll<HTMLElement>("[data-hiw-step]"));
         const panels = Array.from(hiw.querySelectorAll<HTMLElement>("[data-hiw-panel]"));
         const bar = hiw.querySelector<HTMLElement>("[data-hiw-progress]");
+        const count = hiw.querySelector<HTMLElement>("[data-hiw-count]");
+        let current = -1;
 
         const activate = (index: number) => {
+          if (index === current) return;
+          current = index;
+
           stepElements.forEach((element, i) => {
             element.dataset.active = String(i === index);
           });
           panels.forEach((element, i) => {
             element.dataset.active = String(i === index);
+            element.dataset.leaving = String(i === index - 1 || i === index + 1);
           });
+          if (count) count.textContent = String(index + 1).padStart(2, "0");
           if (bar) {
             gsap.to(bar, {
               scaleX: (index + 1) / stepElements.length,
-              duration: 0.5,
-              ease: "power2.out",
+              duration: 0.9,
+              ease: "power3.out",
               overwrite: true,
             });
           }
@@ -104,7 +111,7 @@ export function initScrollStory(root: HTMLElement) {
             ScrollTrigger.create({
               trigger: element,
               start: "top 62%",
-              end: "bottom 45%",
+              end: "bottom 46%",
               onEnter: () => activate(index),
               onEnterBack: () => activate(index),
             });

@@ -372,35 +372,81 @@
 }
 
 @layer components {
-  /* How it works: the step list drives the sticky visual column. */
+  /* How it works: the step list drives the sticky screen column. */
   .hiw-step {
-    transition: opacity 0.45s var(--ease-out-expo);
+    transition: opacity 0.5s var(--ease-out-expo);
   }
 
+  .hiw-chip,
+  .hiw-title {
+    transition:
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      color 0.35s ease;
+  }
+
+  .hiw-rule {
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-out-expo), opacity 0.3s ease;
+  }
+
+  /* Panels share one stage: the old screen leaves upward, the new one rises. */
   .hiw-panel {
     opacity: 0;
     visibility: hidden;
-    transform: translateY(12px);
+    transform: translateY(20px) scale(0.985);
     transition:
-      opacity 0.5s var(--ease-out-expo),
-      transform 0.5s var(--ease-out-expo),
-      visibility 0.5s;
+      opacity 0.42s ease,
+      transform 0.75s var(--ease-out-expo),
+      visibility 0.42s;
     pointer-events: none;
+    will-change: transform, opacity;
   }
 
   .hiw-panel[data-active="true"] {
     opacity: 1;
     visibility: visible;
     transform: none;
+    transition-delay: 0.05s;
+  }
+
+  /* The dialog drops in last, the way a real modal does. */
+  .hiw-card {
+    animation: hiw-card-in 0.7s var(--ease-out-expo) 0.12s both;
+  }
+
+  @keyframes hiw-card-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 
   @media (min-width: 1024px) {
     .hiw-step {
-      opacity: 0.34;
+      opacity: 0.3;
     }
 
     .hiw-step[data-active="true"] {
       opacity: 1;
+    }
+
+    .hiw-step[data-active="true"] .hiw-chip {
+      border-color: var(--color-lime);
+      background-color: var(--color-lime);
+      color: var(--color-lime-ink);
+    }
+
+    .hiw-step[data-active="true"] .hiw-rule {
+      opacity: 1;
+      transform: scaleX(1);
+      transition: transform 0.9s var(--ease-out-expo), opacity 0.3s ease;
     }
   }
 }
@@ -409,5 +455,14 @@
   /* Without scroll animation every step is readable, so the list must not dim. */
   .hiw-step {
     opacity: 1 !important;
+  }
+
+  .hiw-rule {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hiw-card {
+    animation: none;
   }
 }
