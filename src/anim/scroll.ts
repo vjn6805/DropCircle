@@ -106,6 +106,26 @@ export function initScrollStory(root: HTMLElement) {
 
         activate(0);
 
+        // The stage drifts a little as the section passes, so the column never
+        // looks frozen between two step changes.
+        const stage = hiw.querySelector<HTMLElement>("[data-hiw-stage]");
+        if (stage && conditions.desktop) {
+          gsap.fromTo(
+            stage,
+            { y: 22 },
+            {
+              y: -22,
+              ease: "none",
+              scrollTrigger: {
+                trigger: hiw,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.8,
+              },
+            },
+          );
+        }
+
         if (conditions.desktop) {
           stepElements.forEach((element, index) => {
             ScrollTrigger.create({

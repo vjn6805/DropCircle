@@ -383,7 +383,7 @@ export function HowItWorks() {
 
           <div className="hidden lg:col-span-7 lg:block">
             <div className="sticky top-[15vh] pb-16">
-              <div className="mx-auto w-full max-w-[33rem]">
+              <div className="mx-auto w-full max-w-[33rem]" data-hiw-stage>
                 <div className="relative aspect-[4/3.15]">
                   {visuals.map((Visual, index) => (
                     <div
