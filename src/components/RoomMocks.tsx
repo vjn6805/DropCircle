@@ -1,4 +1,4 @@
-import { FileText, Image as ImageIcon, Link2, Timer } from "lucide-react";
+import { FileText, Image as ImageIcon, Link2 } from "lucide-react";
 
 export function Avatar({
   initials,
@@ -10,8 +10,8 @@ export function Avatar({
   className?: string;
 }) {
   const tones: Record<string, string> = {
-    paper: "bg-paper/90 text-ink",
-    blue: "bg-blue text-ink",
+    paper: "bg-white/15 text-paper/85",
+    blue: "bg-blue/30 text-paper/90",
     lime: "bg-lime text-ink",
     ink: "bg-ink-3 text-paper",
   };
@@ -47,71 +47,6 @@ export function AvatarStack({ className = "" }: { className?: string }) {
   );
 }
 
-/**
- * The room header. The name leads; the code and the lifetime are support.
- * The expiry reads as part of the room, not as a separate countdown widget.
- */
-export function RoomBar({
-  name = "Design studio",
-  code = "cs-204",
-  time = "1h 52m",
-  remaining = 78,
-  lifetime = "2 hours",
-}: {
-  name?: string;
-  code?: string;
-  time?: string;
-  remaining?: number;
-  lifetime?: string;
-}) {
-  return (
-    <div className="border-b border-white/8 px-4 py-4 sm:px-5 sm:py-[1.125rem]">
-      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3.5">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-lime" />
-            <h3 className="truncate font-display text-[1.125rem] font-semibold leading-none tracking-[-0.02em] text-paper sm:text-[1.35rem]">
-              {name}
-            </h3>
-          </div>
-          <p className="tag-xs mt-2 text-paper/45">
-            circle {code} <span className="text-paper/20">·</span> open to anyone with the code
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2.5 sm:gap-4">
-          <div className="hidden sm:block">
-            <AvatarStack />
-          </div>
-
-          <div className="min-w-[7.75rem] rounded-md border border-lime/25 bg-lime/[0.06] px-2.5 py-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-lime/80">
-                closes in
-              </span>
-              <Timer aria-hidden="true" strokeWidth={2} className="h-3 w-3 text-lime" />
-            </div>
-            <div className="mt-1 flex items-baseline justify-between gap-2">
-              <span className="font-mono text-[0.9375rem] leading-none text-paper tabular-nums">
-                {time}
-              </span>
-              <span className="font-mono text-[0.5625rem] leading-none text-paper/40">
-                of {lifetime}
-              </span>
-            </div>
-            <div className="mt-2 h-[3px] w-full overflow-hidden rounded-full bg-white/10">
-              <span
-                className="block h-full rounded-full bg-lime"
-                style={{ width: `${remaining}%` }}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function FileRow({
   kind = "doc",
   name,
@@ -129,8 +64,8 @@ export function FileRow({
       className={`flex items-center gap-2 rounded-md border border-white/8 bg-white/[0.04] px-2 py-1.5 ${className}`}
     >
       <span
-        className={`flex h-5 w-4 shrink-0 items-center justify-center rounded-[3px] ${
-          kind === "img" ? "bg-lime/15 text-lime" : "bg-blue/20 text-blue"
+        className={`flex h-5 w-4 shrink-0 items-center justify-center rounded-[3px] bg-white/8 ${
+          kind === "img" ? "text-lime/80" : "text-blue/90"
         }`}
       >
         <Icon aria-hidden="true" strokeWidth={1.75} className="h-3 w-3" />
@@ -242,7 +177,7 @@ export function LinkRow({
 }) {
   return (
     <div className="flex items-center gap-2 rounded-md border border-white/8 bg-white/[0.04] px-2 py-1.5">
-      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] bg-lime/15 text-lime">
+      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] bg-white/8 text-paper/60">
         <Link2 aria-hidden="true" strokeWidth={2} className="h-3 w-3" />
       </span>
       <span className="min-w-0">
