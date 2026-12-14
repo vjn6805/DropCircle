@@ -1,0 +1,378 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #101827;
+  --color-ink-2: #18283d;
+  --color-ink-3: #24374f;
+  --color-paper: #f4f5f2;
+  --color-paper-2: #e8eadf;
+  --color-blue: #5b8cff;
+  --color-lime: #b9f36a;
+
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Fixed header must not cover a section we jump to. */
+  section[id],
+  footer,
+  main {
+    scroll-margin-top: 4.5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Type — display face carries the voice, serif carries the reading. */
+  .display-1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.75rem, 6.1vw, 5.35rem);
+    line-height: 0.9;
+    letter-spacing: -0.038em;
+    font-variation-settings: "opsz" 72;
+  }
+
+  .display-2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.95rem, 1.1rem + 3vw, 3.5rem);
+    line-height: 0.99;
+    letter-spacing: -0.028em;
+  }
+
+  .display-3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.35rem, 1.05rem + 1vw, 1.8rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .lede {
+    font-family: var(--font-serif);
+    font-size: clamp(1.0625rem, 0.98rem + 0.34vw, 1.2rem);
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tag-xs {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Structural rules. */
+  .rule {
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+  }
+
+  .rule-dark {
+    border-top: 1px solid color-mix(in srgb, #ffffff 13%, transparent);
+  }
+
+  /* Buttons. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    padding: 0.95rem 1.4rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+      background-color 0.22s var(--ease-out-expo),
+      color 0.22s var(--ease-out-expo),
+      border-color 0.22s var(--ease-out-expo),
+      transform 0.22s var(--ease-out-expo);
+    will-change: transform;
+  }
+
+  .btn:active {
+    transform: scale(0.972);
+  }
+
+  .btn-primary {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--color-ink);
+    border-color: color-mix(in srgb, var(--color-ink) 24%, transparent);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-ink);
+    background-color: color-mix(in srgb, var(--color-ink) 5%, transparent);
+  }
+
+  .btn-lime {
+    background-color: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  .btn-lime:hover {
+    background-color: var(--color-ink);
+    color: var(--color-lime);
+  }
+
+  .link-quiet {
+    position: relative;
+    display: inline-block;
+    color: color-mix(in srgb, var(--color-ink) 72%, transparent);
+    transition: color 0.2s ease;
+  }
+
+  .link-quiet:hover {
+    color: var(--color-ink);
+  }
+
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.34s var(--ease-out-expo);
+  }
+
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Mock product surfaces. */
+  .room {
+    background-color: var(--color-ink-2);
+    border: 1px solid color-mix(in srgb, #ffffff 9%, transparent);
+    border-radius: 14px;
+    color: var(--color-paper);
+    box-shadow:
+      0 40px 70px -40px rgba(16, 24, 39, 0.65),
+      0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  }
+
+  .room-sunken {
+    background-color: color-mix(in srgb, #0b1420 55%, var(--color-ink-2));
+    border: 1px solid color-mix(in srgb, #ffffff 7%, transparent);
+    border-radius: 8px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.14rem 0.42rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, #ffffff 14%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    line-height: 1.4;
+    color: color-mix(in srgb, var(--color-paper) 80%, transparent);
+    white-space: nowrap;
+  }
+
+  .avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.02em;
+    color: var(--color-ink);
+    background-color: var(--color-paper-2);
+    border: 1px solid color-mix(in srgb, #ffffff 25%, transparent);
+  }
+
+  /* Hero type masks. */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  [data-hero-line] {
+    display: block;
+    transform: translateY(112%);
+    will-change: transform;
+  }
+
+  [data-hero-fade] {
+    opacity: 0;
+  }
+
+  /* The devices are revealed by the intro timeline, so they start hidden. */
+  [data-hero-device],
+  [data-hero-qr] {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    [data-hero-line] {
+      transform: none;
+    }
+
+    [data-hero-fade],
+    [data-hero-device],
+    [data-hero-qr] {
+      opacity: 1;
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .grain {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--color-ink) 22%, transparent) 0.5px,
+      transparent 0.5px
+    );
+    background-size: 4px 4px;
+  }
+}
+
+@layer components {
+  /* How it works: the step list drives the sticky visual column. */
+  .hiw-step {
+    transition: opacity 0.45s var(--ease-out-expo);
+  }
+
+  .hiw-panel {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition:
+      opacity 0.5s var(--ease-out-expo),
+      transform 0.5s var(--ease-out-expo),
+      visibility 0.5s;
+    pointer-events: none;
+  }
+
+  .hiw-panel[data-active="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  @media (min-width: 1024px) {
+    .hiw-step {
+      opacity: 0.34;
+    }
+
+    .hiw-step[data-active="true"] {
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Without scroll animation every step is readable, so the list must not dim. */
+  .hiw-step {
+    opacity: 1 !important;
+  }
+}
