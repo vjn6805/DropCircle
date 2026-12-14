@@ -41,7 +41,7 @@ export function Faq() {
                       <span className="flex shrink-0 items-center gap-3">
                         <span
                           className={`tag-xs hidden sm:inline ${
-                            isOpen ? "text-ink/40" : "text-ink/30"
+                            isOpen ? "text-ink/50" : "text-ink/40"
                           }`}
                         >
                           {item.status}

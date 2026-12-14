@@ -18,7 +18,7 @@ export function Capabilities() {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="features" aria-labelledby="features-title" className="bg-paper pb-24 pt-20 lg:pb-32 lg:pt-28">
+    <section id="features" aria-labelledby="features-title" className="pb-24 pt-20 lg:pb-32 lg:pt-28">
       <div className="shell">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
@@ -59,7 +59,7 @@ export function Capabilities() {
                     </button>
                     <div
                       className={`grid transition-[grid-template-rows] duration-300 ease-out ${
-                        isActive ? "grid-rows-[1fr]" : "grid-rows-[1fr] lg:grid-rows-[0fr]"
+                        isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                       }`}
                     >
                       <div className="overflow-hidden">
@@ -109,7 +109,7 @@ export function Capabilities() {
                     <div
                       className={`flex h-12 w-12 items-center justify-center rounded-full border transition-all duration-300 ease-out sm:h-14 sm:w-14 ${
                         isActive
-                          ? "scale-110 border-ink bg-ink text-lime"
+                          ? "scale-110 border-lime bg-lime text-lime-ink"
                           : "border-ink/20 bg-paper text-ink/55"
                       }`}
                     >

@@ -19,15 +19,15 @@ function InviteCard() {
         data-qr-flash
         className="pointer-events-none absolute -inset-1 rounded-[8px] border border-lime opacity-0"
       />
-      <div className="rounded-[5px] border border-ink/10 bg-white px-2 pb-1.5 pt-2 text-ink sm:px-2.5">
+      <div className="rounded-[5px] border border-night/12 bg-day px-2 pb-1.5 pt-2 text-night sm:px-2.5">
         <div className="mb-1.5 flex items-center justify-between gap-2">
-          <span className="font-display text-[0.5rem] font-medium leading-none text-ink/50 sm:text-[0.5625rem]">
+          <span className="font-display text-[0.5rem] font-medium leading-none text-night/55 sm:text-[0.5625rem]">
             Scan to join
           </span>
           <span aria-hidden="true" className="h-1 w-1 rounded-full bg-lime" />
         </div>
-        <QrMark className="block h-auto w-full text-ink" />
-        <p className="mt-1.5 text-center font-display text-[0.4375rem] leading-tight text-ink/40 sm:text-[0.5rem]">
+        <QrMark className="block h-auto w-full text-night" />
+        <p className="mt-1.5 text-center font-display text-[0.4375rem] leading-tight text-night/45 sm:text-[0.5rem]">
           Sample code, not scannable
         </p>
       </div>
@@ -100,7 +100,7 @@ function LaptopScreen() {
 function Laptop() {
   return (
     <div data-hero-device="laptop" className="relative z-20">
-      <div className="rounded-t-[11px] border border-white/10 bg-ink p-[7px] shadow-[0_40px_64px_-34px_rgba(16,24,39,0.8)] sm:p-2">
+      <div className="rounded-t-[11px] border border-white/10 bg-[#070d16] p-[7px] shadow-[0_40px_64px_-34px_rgba(16,24,39,0.8)] sm:p-2">
         <div className="relative overflow-hidden rounded-[3px] bg-screen shadow-[0_0_0_1px_rgba(16,24,39,0.35)]">
           <LaptopScreen />
         </div>
@@ -118,15 +118,15 @@ function ScanScreen() {
   return (
     <div className="relative aspect-[9/17] overflow-hidden bg-[#070d14]">
       <div className="flex items-center justify-between px-2 pt-3.5">
-        <span className="font-display text-[0.375rem] font-medium leading-none text-paper/50">
+        <span className="font-display text-[0.375rem] font-medium leading-none text-white/55">
           Camera
         </span>
-        <span aria-hidden="true" className="h-1 w-1 rounded-full bg-paper/25" />
+        <span aria-hidden="true" className="h-1 w-1 rounded-full bg-white/25" />
       </div>
 
       <div className="relative mx-auto mt-3.5 w-[78%]">
-        <div className="relative overflow-hidden rounded-[4px] bg-paper p-1.5 text-ink">
-          <QrMark className="block h-auto w-full text-ink" />
+        <div className="relative overflow-hidden rounded-[4px] bg-day p-1.5 text-night">
+          <QrMark className="block h-auto w-full text-night" />
           <span
             aria-hidden="true"
             data-scan-line
@@ -147,13 +147,13 @@ function ScanScreen() {
         ))}
       </div>
 
-      <p className="mt-3 px-2 text-center font-display text-[0.4375rem] leading-snug text-paper/55">
+      <p className="mt-3 px-2 text-center font-display text-[0.4375rem] leading-snug text-white/55">
         Hold over the code on screen
       </p>
 
       <div
         data-scan-success
-        className="absolute inset-x-1.5 bottom-1.5 flex items-center gap-1.5 rounded-[4px] bg-lime px-1.5 py-1.5 text-ink opacity-0"
+        className="absolute inset-x-1.5 bottom-1.5 flex items-center gap-1.5 rounded-[4px] bg-lime px-1.5 py-1.5 text-lime-ink opacity-0"
       >
         <Check aria-hidden="true" strokeWidth={3} className="h-2.5 w-2.5" />
         <span className="truncate font-display text-[0.5rem] font-semibold leading-none">
@@ -175,7 +175,7 @@ function JoinedScreen() {
       </div>
 
       <div data-hero-joined className="mb-2 flex items-center gap-1.5 opacity-0">
-        <span className="flex h-[16px] w-[16px] shrink-0 items-center justify-center rounded-full bg-lime text-ink">
+        <span className="flex h-[16px] w-[16px] shrink-0 items-center justify-center rounded-full bg-lime text-lime-ink">
           <Check aria-hidden="true" strokeWidth={3.5} className="h-2.5 w-2.5" />
         </span>
         <span className="font-display text-[0.625rem] font-semibold leading-none text-ink">
@@ -228,7 +228,7 @@ function PhoneFrame({
       <div
         role="img"
         aria-label={label}
-        className="relative rounded-[20px] border border-white/15 bg-ink p-[4px] shadow-[0_28px_50px_-26px_rgba(16,24,39,0.85)]"
+        className="relative rounded-[20px] border border-white/15 bg-[#070d16] p-[4px] shadow-[0_28px_50px_-26px_rgba(16,24,39,0.85)]"
       >
         <div className="relative overflow-hidden rounded-[16px] bg-ink-2">
           <span

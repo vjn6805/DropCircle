@@ -56,7 +56,7 @@ function QrVisual() {
         </span>
       </div>
       <div className="mx-auto mt-4 w-[58%] max-w-[10rem]">
-        <div className="relative rounded-[6px] border border-ink/10 bg-white p-2.5 text-ink">
+        <div className="relative rounded-[6px] border border-night/12 bg-day p-2.5 text-night">
           <QrMark className="block h-auto w-full" />
           <span
             aria-hidden="true"
@@ -76,8 +76,8 @@ function QrVisual() {
           />
         </div>
       </div>
-      <p className="mt-4 text-center font-display text-[10px] text-ink/45">dropcircle.app/c/cs-204</p>
-      <p className="mt-1 text-center font-display text-[9.5px] text-ink/35">
+      <p className="mt-4 text-center font-display text-[10px] text-ink/50">dropcircle.app/c/cs-204</p>
+      <p className="mt-1 text-center font-display text-[9.5px] text-ink/40">
         Sample code, not scannable
       </p>
     </Frame>
@@ -143,13 +143,13 @@ const visuals = [CreateVisual, QrVisual, JoinVisual, ShareVisual];
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" data-hiw className="border-t border-ink/10 bg-ink text-paper">
+    <section id="how-it-works" data-hiw className="border-t border-ink/10 bg-night text-day dark:bg-[#070d16]">
       <div className="shell">
         <div className="grid gap-6 pt-16 sm:flex sm:items-end sm:justify-between lg:pt-24">
-          <h2 className="display-2 max-w-[18ch] text-paper" data-reveal>
+          <h2 className="display-2 max-w-[18ch] text-day" data-reveal>
             Four steps. About ten seconds.
           </h2>
-          <p className="lede max-w-[34ch] text-paper/60">
+          <p className="lede max-w-[34ch] text-day/60">
             A Circle starts on a screen and ends in everyone&rsquo;s pocket. This is the whole
             process, from a blank room to a shared folder.
           </p>
@@ -166,12 +166,12 @@ export function HowItWorks() {
                   data-active={index === 0 ? "true" : "false"}
                   className="hiw-step rule-dark grid grid-cols-[2.25rem_1fr] gap-x-4 py-8 first:border-t-0 last:pb-10 lg:min-h-[64svh] lg:flex lg:flex-col lg:justify-center lg:py-0"
                 >
-                  <span className="tag-xs flex h-5 w-5 items-center justify-center rounded-full border border-paper/20 text-paper/70 lg:mb-5">
+                  <span className="tag-xs flex h-5 w-5 items-center justify-center rounded-full border border-day/20 text-day/70 lg:mb-5">
                     {index + 1}
                   </span>
                   <div>
-                    <h3 className="display-3 text-paper">{step.title}</h3>
-                    <p className="mt-2 max-w-[38ch] text-[0.9375rem] leading-relaxed text-paper/65">
+                    <h3 className="display-3 text-day">{step.title}</h3>
+                    <p className="mt-2 max-w-[38ch] text-[0.9375rem] leading-relaxed text-day/65">
                       {step.copy}
                     </p>
 
@@ -202,14 +202,14 @@ export function HowItWorks() {
               </div>
 
               <div className="mx-auto mt-8 flex max-w-[35rem] items-center gap-4">
-                <span className="tag-xs text-paper/40">01</span>
-                <span className="relative h-px flex-1 bg-paper/15" aria-hidden="true">
+                <span className="tag-xs text-day/40">01</span>
+                <span className="relative h-px flex-1 bg-day/15" aria-hidden="true">
                   <span
                     data-hiw-progress
                     className="absolute inset-y-0 left-0 w-full origin-left scale-x-0 bg-lime"
                   />
                 </span>
-                <span className="tag-xs text-paper/40">04</span>
+                <span className="tag-xs text-day/40">04</span>
               </div>
             </div>
           </div>

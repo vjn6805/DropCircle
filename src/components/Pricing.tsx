@@ -18,7 +18,7 @@ export function Pricing() {
               Guests never pay and never need an account. The person who creates a room chooses a
               plan.
             </p>
-            <p className="tag-xs mt-3 text-ink/45">
+            <p className="tag-xs mt-3 text-ink/55">
               Proposed launch plans · not available yet · prices are planning figures, not a
               commitment
             </p>
@@ -32,13 +32,13 @@ export function Pricing() {
               className={[
                 "relative flex flex-col py-8 md:px-7 lg:px-9",
                 plan.featured
-                  ? "bg-ink px-6 text-paper shadow-[0_30px_60px_-40px_rgba(16,24,39,0.55)] md:-my-6 md:py-14"
-                  : "",
+                  ? "bg-night px-6 text-day shadow-[0_30px_60px_-40px_rgba(16,24,39,0.55)] md:-my-6 md:py-14"
+                  : "border-t border-ink/12 md:border-t-0",
               ].join(" ")}
             >
               <h3
                 className={`font-display text-[1.0625rem] font-semibold tracking-[-0.015em] ${
-                  plan.featured ? "text-paper" : "text-ink"
+                  plan.featured ? "text-day" : "text-ink"
                 }`}
               >
                 {plan.name}
@@ -47,13 +47,13 @@ export function Pricing() {
               <div className="mt-4 flex items-baseline gap-2">
                 <span
                   className={`font-display text-[2.75rem] font-semibold leading-none tracking-[-0.04em] ${
-                    plan.featured ? "text-paper" : "text-ink"
+                    plan.featured ? "text-day" : "text-ink"
                   }`}
                 >
                   {plan.price}
                 </span>
                 <span
-                  className={`tag-xs ${plan.featured ? "text-paper/50" : "text-ink/45"}`}
+                  className={`tag-xs ${plan.featured ? "text-day/50" : "text-ink/45"}`}
                 >
                   {plan.cadence}
                 </span>
@@ -61,7 +61,7 @@ export function Pricing() {
 
               <p
                 className={`mt-3 text-[0.9375rem] leading-snug ${
-                  plan.featured ? "text-paper/65" : "text-ink/60"
+                  plan.featured ? "text-day/65" : "text-ink/60"
                 }`}
               >
                 {plan.summary}
@@ -69,7 +69,7 @@ export function Pricing() {
 
               <div
                 className={`mt-6 border-t pt-5 ${
-                  plan.featured ? "border-paper/15" : "border-ink/12"
+                  plan.featured ? "border-day/15" : "border-ink/12"
                 }`}
               >
                 <ul className="space-y-2.5">
@@ -84,7 +84,7 @@ export function Pricing() {
                       />
                       <span
                         className={`text-[0.9375rem] leading-snug ${
-                          plan.featured ? "text-paper/85" : "text-ink/75"
+                          plan.featured ? "text-day/85" : "text-ink/75"
                         }`}
                       >
                         {feature}
@@ -96,7 +96,7 @@ export function Pricing() {
 
               <p
                 className={`tag-xs mt-auto pt-7 ${
-                  plan.featured ? "text-paper/40" : "text-ink/35"
+                  plan.featured ? "text-day/50" : "text-ink/50"
                 }`}
               >
                 opens at launch

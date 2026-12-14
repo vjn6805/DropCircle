@@ -39,7 +39,7 @@ function Person({
     <span
       aria-hidden="true"
       className={`flex shrink-0 items-center justify-center rounded-full font-display font-semibold leading-none ${
-        host ? "bg-lime text-ink" : "bg-ink/10 text-ink/70"
+        host ? "bg-lime text-lime-ink" : "bg-ink/10 text-ink/70"
       } ${className}`}
     >
       {initials}
@@ -94,7 +94,7 @@ function DesignThumb() {
       aria-hidden="true"
       className="relative block h-9 w-9 shrink-0 overflow-hidden rounded-[5px] border border-ink/8 bg-white"
     >
-      <span className="absolute inset-x-1 top-1 h-[6px] rounded-[1px] bg-ink/80" />
+      <span className="absolute inset-x-1 top-1 h-[6px] rounded-[1px] bg-night/80" />
       <span className="absolute left-1 top-[14px] h-[7px] w-[9px] rounded-[1px] bg-blue" />
       <span className="absolute left-[19px] top-[14px] h-[7px] w-[9px] rounded-[1px] bg-lime" />
       <span className="absolute inset-x-1 bottom-[5px] h-[2px] rounded-[1px] bg-ink/15" />
@@ -122,15 +122,17 @@ function FileLine({
   meta,
   time,
   map,
+  hideOnMobile,
 }: {
   kind: "doc" | "img";
   name: string;
   meta: string[];
   time: string;
   map?: boolean;
+  hideOnMobile?: boolean;
 }) {
   return (
-    <FeedRow time={time}>
+    <FeedRow time={time} hideOnMobile={hideOnMobile}>
       <div className="flex items-center gap-3">
         {kind === "img" ? (
           map ? (
@@ -180,7 +182,7 @@ function Feed() {
       </FeedRow>
 
       <FeedRow time="4:51 PM">
-        <div className="max-w-[58ch] rounded-r-[6px] border-l-2 border-lime bg-lime/20 py-2 pl-3 pr-2.5">
+        <div className="max-w-[58ch] rounded-r-[6px] border-l-2 border-lime bg-lime/20 py-2 pl-3 pr-2.5 dark:bg-lime/10">
           <p className="font-display text-[13px] leading-relaxed text-ink/85">
             Review at 4. Share the final slide before we start.
           </p>
@@ -196,6 +198,7 @@ function Feed() {
         name="session-plan.docx"
         meta={["DOCX", "96 KB", "1 page", "Meera"]}
         time="4:52 PM"
+        hideOnMobile
       />
 
       <FileLine
@@ -263,7 +266,7 @@ function Members() {
         <h4 className="font-display text-[11.5px] font-semibold text-ink/70">In this circle</h4>
         <span className="font-display text-[10.5px] tabular-nums text-ink/35">5 of 5</span>
       </div>
-      <ul className="mt-2.5 space-y-2">
+      <ul className="mt-2.5 space-y-1.5 sm:space-y-2">
         {members.map((member) => (
           <li key={member.initials} className="flex items-center gap-2.5">
             <Person initials={member.initials} host={member.host} className="h-[22px] w-[22px] text-[9px]" />
@@ -410,8 +413,8 @@ export function Demo() {
                 <h3 className="truncate font-display text-[1.0625rem] font-semibold tracking-[-0.015em] text-ink sm:text-[1.1875rem]">
                   Design studio
                 </h3>
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-lime px-2 py-[3px] font-display text-[10px] font-semibold leading-none text-ink">
-                  <span aria-hidden="true" className="h-1 w-1 rounded-full bg-ink/60" />
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-lime px-2 py-[3px] font-display text-[10px] font-semibold leading-none text-lime-ink">
+                  <span aria-hidden="true" className="h-1 w-1 rounded-full bg-lime-ink/60" />
                   Live
                 </span>
                 <span className="hidden shrink-0 font-display text-[11px] text-ink/35 sm:inline">

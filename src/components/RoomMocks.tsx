@@ -17,7 +17,7 @@ export function Avatar({
   const tones: Record<string, string> = {
     paper: "bg-ink/10 text-ink/75",
     blue: "bg-blue/20 text-ink/80",
-    lime: "bg-lime text-ink",
+    lime: "bg-lime text-lime-ink",
     ink: "bg-ink text-paper",
   };
 
@@ -68,11 +68,7 @@ export function FileRow({
     <div
       className={`flex items-center gap-2 rounded-[5px] border border-ink/8 bg-screen-2 px-2 py-1.5 ${className}`}
     >
-      <span
-        className={`flex h-5 w-4 shrink-0 items-center justify-center rounded-[3px] bg-white/70 ${
-          kind === "img" ? "text-ink/50" : "text-ink/50"
-        }`}
-      >
+      <span className="flex h-5 w-4 shrink-0 items-center justify-center rounded-[3px] bg-ink/5 text-ink/50">
         <Icon aria-hidden="true" strokeWidth={1.75} className="h-3 w-3" />
       </span>
       <span className="min-w-0 flex-1">
@@ -142,10 +138,8 @@ export function PollBlock({
 
 export function NoteBlock({ className = "" }: { className?: string }) {
   return (
-    <div className={`rounded-[5px] border-l-2 border-lime bg-lime/20 px-2 py-1.5 ${className}`}>
-      <p className="mb-0.5 font-display text-[8.5px] font-medium uppercase leading-none tracking-[0.04em] text-ink/45">
-        note
-      </p>
+    <div className={`rounded-[5px] border-l-2 border-lime bg-lime/20 px-2 py-1.5 dark:bg-lime/10 ${className}`}>
+      <p className="mb-0.5 font-display text-[8.5px] font-semibold leading-none text-ink/45">Note</p>
       <p className="font-display text-[10px] leading-snug text-ink/80">
         Review at 4. Share the final slide before we start.
       </p>
@@ -162,7 +156,7 @@ export function LinkRow({
 }) {
   return (
     <div className="flex items-center gap-2 rounded-[5px] border border-ink/8 bg-screen-2 px-2 py-1.5">
-      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] bg-white/70 text-ink/50">
+      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] bg-ink/5 text-ink/50">
         <Link2 aria-hidden="true" strokeWidth={2} className="h-3 w-3" />
       </span>
       <span className="min-w-0">

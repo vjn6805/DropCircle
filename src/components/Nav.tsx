@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { useTheme } from "../theme";
 
 const links = [
   { href: "#how-it-works", label: "How it works" },
@@ -26,6 +27,7 @@ export function Wordmark({ className = "" }: { className?: string }) {
 }
 
 export function Nav() {
+  const { theme, toggle } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -92,6 +94,20 @@ export function Nav() {
             Explore plans
           </a>
           <button
+            type="button"
+            onClick={toggle}
+            aria-pressed={theme === "dark"}
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            className="theme-toggle inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 text-ink transition-colors hover:border-ink/40"
+          >
+            {theme === "dark" ? (
+              <Sun aria-hidden="true" strokeWidth={1.8} className="h-4 w-4" />
+            ) : (
+              <Moon aria-hidden="true" strokeWidth={1.8} className="h-4 w-4" />
+            )}
+          </button>
+          <button
             ref={toggleRef}
             type="button"
             onClick={() => setOpen((value) => !value)}
@@ -109,7 +125,7 @@ export function Nav() {
         <div
           ref={panelRef}
           id="mobile-nav"
-          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink/10 bg-paper px-5 pb-8 pt-4 lg:hidden"
+          className="max-h-[calc(100dvh-4rem)] min-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink/10 bg-paper px-5 pb-10 pt-4 lg:hidden"
         >
           <nav aria-label="Mobile" className="flex flex-col">
             {links.map((link) => (

@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-ink: #101827;
   --color-ink-2: #18283d;
@@ -8,6 +10,11 @@
   --color-paper-2: #e8eadf;
   --color-blue: #5b8cff;
   --color-lime: #b9f36a;
+
+  /* Fixed brand colours. These never swap with the theme. */
+  --color-night: #101827;
+  --color-day: #f4f5f2;
+  --color-lime-ink: #101827;
 
   /* Product screen surfaces: the app is the same warm paper world as the site. */
   --color-screen: #fbfbf8;
@@ -25,6 +32,11 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
@@ -37,11 +49,27 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
+    transition: background-color 0.3s ease;
+  }
+
+  /* Dotted notebook paper, the way a note app opens a fresh page. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--color-ink) 20%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+    opacity: 0.45;
   }
 
   ::selection {
     background-color: var(--color-lime);
-    color: var(--color-ink);
+    color: var(--color-lime-ink);
   }
 
   :focus-visible {
@@ -140,7 +168,7 @@
   }
 
   .rule-dark {
-    border-top: 1px solid color-mix(in srgb, #ffffff 13%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--color-day) 20%, transparent);
   }
 
   /* Buttons. */
@@ -193,12 +221,23 @@
 
   .btn-lime {
     background-color: var(--color-lime);
-    color: var(--color-ink);
+    color: var(--color-lime-ink);
   }
 
   .btn-lime:hover {
-    background-color: var(--color-ink);
+    background-color: var(--color-night);
     color: var(--color-lime);
+  }
+
+  /* A button that stays ink and paper in both themes. */
+  .btn-night {
+    background-color: var(--color-night);
+    color: var(--color-day);
+  }
+
+  .btn-night:hover {
+    background-color: var(--color-blue);
+    color: var(--color-night);
   }
 
   .link-quiet {
@@ -231,22 +270,6 @@
   }
 
   /* Mock product surfaces. */
-  .room {
-    background-color: var(--color-ink-2);
-    border: 1px solid color-mix(in srgb, #ffffff 9%, transparent);
-    border-radius: 14px;
-    color: var(--color-paper);
-    box-shadow:
-      0 40px 70px -40px rgba(16, 24, 39, 0.65),
-      0 1px 0 rgba(255, 255, 255, 0.06) inset;
-  }
-
-  .room-sunken {
-    background-color: color-mix(in srgb, #0b1420 55%, var(--color-ink-2));
-    border: 1px solid color-mix(in srgb, #ffffff 7%, transparent);
-    border-radius: 8px;
-  }
-
   /* The product screen. Light, so it belongs to the same paper world. */
   .screen {
     background-color: var(--color-screen);
@@ -262,33 +285,6 @@
     background-color: var(--color-screen-2);
     border: 1px solid color-mix(in srgb, var(--color-ink) 9%, transparent);
     border-radius: 7px;
-  }
-
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.14rem 0.42rem;
-    border-radius: 999px;
-    border: 1px solid color-mix(in srgb, #ffffff 14%, transparent);
-    font-family: var(--font-mono);
-    font-size: 0.5625rem;
-    line-height: 1.4;
-    color: color-mix(in srgb, var(--color-paper) 80%, transparent);
-    white-space: nowrap;
-  }
-
-  .avatar {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 999px;
-    font-family: var(--font-mono);
-    font-size: 0.5rem;
-    letter-spacing: 0.02em;
-    color: var(--color-ink);
-    background-color: var(--color-paper-2);
-    border: 1px solid color-mix(in srgb, #ffffff 25%, transparent);
   }
 
   /* Hero type masks. */
@@ -338,6 +334,23 @@
       opacity: 1;
     }
   }
+}
+
+/* Dark theme: surfaces and content swap, brand colours stay. */
+.dark {
+  --color-ink: #eef0e8;
+  --color-ink-2: #1b2634;
+  --color-ink-3: #243449;
+  --color-paper: #0b1220;
+  --color-paper-2: #16202e;
+  --color-screen: #121b28;
+  --color-screen-2: #1a2432;
+  --color-screen-3: #0d1623;
+  --color-blue: #7ea2ff;
+}
+
+.dark body::before {
+  opacity: 0.22;
 }
 
 @layer utilities {
