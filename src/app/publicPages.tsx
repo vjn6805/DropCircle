@@ -30,11 +30,11 @@ export function PricingPage() {
         </p>
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {plans.map((plan) => {
+          {plans.map((plan, planIndex) => {
             const price = PLAN_PRICES_INR[plan.id as PlanId];
             const selected = planId === plan.id;
             return (
-              <article key={plan.id} className={`flex flex-col p-6 ${plan.featured ? "screen border-lime/60" : "screen"}`}>
+              <article key={plan.id} style={{ animationDelay: `${planIndex * 100}ms` }} className={`rise-in card-lift flex flex-col p-6 ${plan.featured ? "screen !border-lime shadow-[0_0_0_2px_var(--color-lime)]" : "screen"}`}>
                 <div className="flex items-center justify-between">
                   <h2 className="font-display text-lg font-semibold text-ink">{plan.name}</h2>
                   {plan.featured && <span className="rounded-full bg-lime px-2.5 py-1 font-display text-[0.6875rem] font-semibold text-lime-ink">Popular</span>}
@@ -65,7 +65,7 @@ export function PricingPage() {
           })}
         </div>
 
-        <div className="screen mt-8 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
+        <div className="screen rise-in rise-3 mt-8 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
           <div>
             <p className="font-display text-lg font-semibold text-ink">
               {planId === "free" ? "Start free — no card needed." : `You picked ${plans.find((p) => p.id === planId)?.name}.`}

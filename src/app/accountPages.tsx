@@ -64,7 +64,7 @@ export function AuthPage() {
         <p className="lede mt-4 text-ink/70">Hosts manage rooms and subscriptions. Guests never need an account.</p>
 
         {user && !user.isGuest ? (
-          <div className="screen mt-8 p-6">
+          <div className="screen rise-in mt-8 p-6">
             <p className="font-display text-lg font-semibold text-ink">{user.email}</p>
             <p className="mt-1 text-ink/60">Signed in as a host.</p>
             <div className="mt-6 flex flex-wrap gap-2">
@@ -75,7 +75,7 @@ export function AuthPage() {
             </div>
           </div>
         ) : (
-          <form onSubmit={onSubmit} className="screen mt-8 space-y-5 p-6 md:p-8">
+          <form onSubmit={onSubmit} className="screen rise-in mt-8 space-y-5 p-6 md:p-8">
             <div className="flex rounded-full border border-ink/15 p-1" role="tablist" aria-label="Sign in or create account">
               {(["signin", "signup"] as const).map((value) => (
                 <button
@@ -147,7 +147,7 @@ export function AccountPage() {
         <h1 className="display-2 mt-3 text-ink">Your account</h1>
 
         {config.mode === "local" ? (
-          <div className="screen mt-8 p-6 md:p-8">
+          <div className="screen rise-in mt-8 p-6 md:p-8">
             <StatusPill tone="muted">Local preview</StatusPill>
             <p className="mt-4 text-ink/70">
               Host accounts and subscriptions need Supabase. In preview you can still create a free Circle in this browser.
@@ -155,7 +155,7 @@ export function AccountPage() {
             <Link to="/app/create" className="btn btn-primary mt-6">Create a Circle <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
           </div>
         ) : !user || user.isGuest ? (
-          <div className="screen mt-8 p-6 md:p-8">
+          <div className="screen rise-in mt-8 p-6 md:p-8">
             <StatusPill tone="muted">Guest session</StatusPill>
             <p className="mt-4 text-ink/70">You are browsing as a guest. Create a host account to manage rooms and billing, or just create a free Circle now.</p>
             <div className="mt-6 flex flex-wrap gap-2">
@@ -165,7 +165,7 @@ export function AccountPage() {
           </div>
         ) : (
           <>
-            <div className="screen mt-8 p-6 md:p-8">
+            <div className="screen rise-in mt-8 p-6 md:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="font-display text-xl font-semibold text-ink">{user.email}</p>

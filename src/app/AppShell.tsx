@@ -43,8 +43,8 @@ export function AppShell() {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `font-display text-[0.875rem] font-medium tracking-[-0.01em] transition-colors ${
-                    isActive ? "text-ink" : "text-ink/60 hover:text-ink"
+                  `rounded-full px-3.5 py-2 font-display text-[0.875rem] font-medium tracking-[-0.01em] transition-all ${
+                    isActive ? "bg-ink text-paper" : "text-ink/60 hover:bg-ink/8 hover:text-ink"
                   }`
                 }
               >
@@ -74,7 +74,7 @@ export function AppShell() {
           </div>
         </div>
         {menuOpen && (
-          <nav aria-label="App mobile" className="shell border-t border-ink/10 py-3 md:hidden">
+          <nav aria-label="App mobile" className="shell menu-in border-t border-ink/10 py-3 md:hidden">
             <div className="flex flex-col">
               {navItems.map((item) => (
                 <NavLink
@@ -108,7 +108,7 @@ export function AppShell() {
 }
 
 export function PageShell({ children }: { children: ReactNode }) {
-  return <div className="shell py-10 md:py-14">{children}</div>;
+  return <div className="shell page-in py-10 md:py-14">{children}</div>;
 }
 
 export function StatusPill({ tone, children }: { tone: "lime" | "ink" | "muted"; children: ReactNode }) {
@@ -141,7 +141,7 @@ export function Notice({ tone, message, onRetry, onClose }: NoticeProps) {
         ? "border-lime/60 bg-lime/15 text-ink"
         : "border-blue/40 bg-blue/10 text-ink";
   return (
-    <div role={tone === "error" ? "alert" : "status"} className={`flex items-start justify-between gap-3 rounded-[10px] border px-4 py-3 text-[0.9375rem] ${styles}`}>
+    <div role={tone === "error" ? "alert" : "status"} className={`notice-in flex items-start justify-between gap-3 rounded-[10px] border px-4 py-3 text-[0.9375rem] ${styles}`}>
       <p>{message}</p>
       <div className="flex shrink-0 items-center gap-2">
         {onRetry && (
@@ -169,7 +169,7 @@ export function FieldLabel({ htmlFor, children, hint }: { htmlFor: string; child
 }
 
 export const inputClass =
-  "w-full rounded-[10px] border border-ink/15 bg-screen px-3.5 py-3 font-display text-[0.9375rem] text-ink placeholder:text-ink/35 outline-none transition-colors focus:border-ink/50";
+  "w-full rounded-[10px] border border-ink/15 bg-screen px-3.5 py-3 font-display text-[0.9375rem] text-ink shadow-[inset_0_1px_2px_rgba(16,24,39,0.04)] placeholder:text-ink/35 outline-none transition-all focus:border-blue focus:ring-4 focus:ring-blue/20";
 
 export function AppForm({ onSubmit, children }: { onSubmit: (event: FormEvent) => void; children: ReactNode }) {
   return <form onSubmit={onSubmit}>{children}</form>;
@@ -203,8 +203,8 @@ export function ConfirmDialog({
 
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-night/60 p-4 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-label={title}>
-      <div className="screen w-full max-w-md p-6">
+    <div className="dialog-backdrop fixed inset-0 z-[70] flex items-end justify-center bg-night/60 p-4 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-label={title}>
+      <div className="screen dialog-in w-full max-w-md p-6">
         <h2 className="display-3 text-ink">{title}</h2>
         <p className="mt-2 text-ink/70">{body}</p>
         <div className="mt-6 flex flex-wrap gap-3">

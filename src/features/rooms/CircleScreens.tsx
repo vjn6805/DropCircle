@@ -82,15 +82,16 @@ export function AppEntryPage() {
         </p>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          <section className="screen p-6" aria-labelledby="create-heading">
-            <h2 id="create-heading" className="display-3 text-ink">Create a Circle</h2>
-            <p className="mt-2 text-ink/65">Name it, pick how long it lives, and share the code.</p>
-            <button type="button" className="btn btn-primary mt-6 w-full" onClick={() => navigate("/app/create")}>
+          <section className="screen panel-dark card-lift rise-in rise-1 p-6" aria-labelledby="create-heading">
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-lime text-lime-ink"><QrCode aria-hidden="true" className="h-5 w-5" /></span>
+            <h2 id="create-heading" className="display-3 mt-4 !text-day">Create a Circle</h2>
+            <p className="mt-2 !text-day/65">Name it, pick how long it lives, and share the code.</p>
+            <button type="button" className="btn btn-lime mt-6 w-full" onClick={() => navigate("/app/create")}>
               Create a Circle <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </button>
           </section>
 
-          <section className="screen p-6" aria-labelledby="join-heading">
+          <section className="screen card-lift rise-in rise-2 p-6" aria-labelledby="join-heading">
             <h2 id="join-heading" className="display-3 text-ink">Join with a code</h2>
             <p className="mt-2 text-ink/65">No account needed. Use the code your host shared.</p>
             <form onSubmit={onSubmit} className="mt-6 space-y-3">
@@ -197,9 +198,19 @@ export function CreateCirclePage() {
       <div className="mx-auto max-w-2xl">
         <p className="tag text-ink/50">New Circle</p>
         <h1 className="display-2 mt-3 text-ink">Create a Circle</h1>
-        <p className="lede mt-4 text-ink/70">Your plan: <strong className="font-display font-semibold text-ink">{plan === "free" ? "Free" : plan === "pro" ? "Circle Pro" : "Circle Host"}</strong> — up to {limits.maxParticipants} people, {formatBytes(limits.maxStorageBytes)} total storage.</p>
-
-        <form onSubmit={onSubmit} className="screen mt-8 space-y-6 p-6 md:p-8">
+        <div className="mt-8 grid items-start gap-6 lg:grid-cols-[1fr_1.5fr]">
+          <aside className="screen panel-dark rise-in rise-1 p-6">
+            <p className="tag !text-day/50">Your plan</p>
+            <p className="display-3 mt-2 !text-day">{plan === "free" ? "Free" : plan === "pro" ? "Circle Pro" : "Circle Host"}</p>
+            <ul className="mt-5 space-y-3 border-t border-day/15 pt-5 text-[0.9375rem] !text-day/75">
+              <li className="flex items-center gap-2.5"><Users aria-hidden="true" className="h-4 w-4 text-lime" /> Up to {limits.maxParticipants} people</li>
+              <li className="flex items-center gap-2.5"><Upload aria-hidden="true" className="h-4 w-4 text-lime" /> {formatBytes(limits.maxStorageBytes)} total storage</li>
+              <li className="flex items-center gap-2.5"><Timer aria-hidden="true" className="h-4 w-4 text-lime" /> Rooms last up to {Math.round(limits.maxExpiryMs / 3600000)} hours</li>
+              <li className="flex items-center gap-2.5"><Check aria-hidden="true" className="h-4 w-4 text-lime" /> {limits.passwordProtection ? "Password protection on" : "No password protection on this plan"}</li>
+            </ul>
+            <p className="mt-5 border-t border-day/15 pt-4 text-[0.875rem] leading-relaxed !text-day/55">Set a name and a time. You get a QR code right after. People scan it and enter — no account for them.</p>
+          </aside>
+          <form onSubmit={onSubmit} className="screen rise-in rise-2 space-y-6 p-6 md:p-8">
           <div>
             <FieldLabel htmlFor="circle-name">Circle name</FieldLabel>
             <input id="circle-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Design studio" className={`${inputClass} mt-2`} maxLength={80} />
@@ -249,7 +260,8 @@ export function CreateCirclePage() {
             {busy ? "Creating…" : "Create Circle"}
           </button>
           <p className="text-center text-[0.875rem] text-ink/50">Free rooms last up to 2 hours and hold 5 people.</p>
-        </form>
+          </form>
+        </div>
       </div>
     </PageShell>
   );
@@ -312,20 +324,21 @@ export function JoinCirclePage() {
       <div className="mx-auto max-w-xl">
         <p className="tag text-ink/50">You are invited</p>
         {status === "loading" && (
-          <div className="screen mt-6 p-8 text-center" role="status">
-            <p className="font-display text-lg font-medium text-ink">Opening your Circle…</p>
+          <div className="screen rise-in mt-6 p-8 text-center" role="status">
+            <div className="spinner" aria-hidden="true" />
+            <p className="mt-4 font-display text-lg font-medium text-ink">Opening your Circle…</p>
             <p className="mt-2 text-ink/60">Checking the invitation.</p>
           </div>
         )}
         {status === "error" && (
-          <div className="screen mt-6 p-8">
+          <div className="screen rise-in mt-6 p-8">
             <h1 className="display-3 text-ink">This Circle cannot be opened</h1>
             <Notice tone="error" message={error} />
             <Link to="/app" className="btn btn-ghost mt-6">Back to start</Link>
           </div>
         )}
         {status === "ready" && summary && (
-          <form onSubmit={onSubmit} className="screen mt-6 space-y-6 p-6 md:p-8">
+          <form onSubmit={onSubmit} className="screen rise-in mt-6 space-y-6 p-6 md:p-8">
             <div>
               <h1 className="display-3 text-ink">{summary.name}</h1>
               <p className="mt-2 text-ink/65">Join as a guest. No account, no install. {formatRemaining(Date.parse(summary.expiresAt) - Date.now())} when you enter.</p>
@@ -502,7 +515,8 @@ export function CircleRoomPage() {
     return (
       <PageShell>
         <div className="mx-auto max-w-xl text-center" role="status">
-          <p className="font-display text-xl font-medium text-ink">Opening your Circle…</p>
+          <div className="spinner" aria-hidden="true" />
+          <p className="mt-4 font-display text-xl font-medium text-ink">Opening your Circle…</p>
           <p className="mt-2 text-ink/60">Loading the room.</p>
         </div>
       </PageShell>
@@ -526,7 +540,7 @@ export function CircleRoomPage() {
   const quotaPct = room.maxStorageBytes ? Math.min(100, Math.round((usedBytes / room.maxStorageBytes) * 100)) : 0;
 
   return (
-    <div className="shell py-6 md:py-10">
+    <div className="shell page-in py-6 md:py-10">
       <div className="screen overflow-hidden">
         <div className="flex flex-wrap items-center gap-3 border-b border-ink/10 px-4 py-4 sm:px-6">
           <div className="min-w-0 flex-1">
@@ -585,26 +599,28 @@ export function CircleRoomPage() {
           )}
         </div>
 
-        <div className="flex gap-1 overflow-x-auto px-4 pt-4 sm:px-6" role="tablist" aria-label="Room sections">
-          {TABS.map((name) => (
-            <button
-              key={name}
-              type="button"
-              role="tab"
-              aria-selected={tab === name}
-              onClick={() => setTab(name)}
-              className={`whitespace-nowrap rounded-t-[10px] border-b-2 px-4 py-2.5 font-display text-sm font-medium transition-colors ${
-                tab === name ? "border-lime text-ink" : "border-transparent text-ink/55 hover:text-ink"
-              }`}
-            >
-              {name}
-              {name === "Chat" && messages.length > 0 && <span className="ml-1.5 rounded-full bg-ink/8 px-1.5 py-0.5 text-[0.6875rem]">{messages.length}</span>}
-              {name === "Polls" && polls.length > 0 && <span className="ml-1.5 rounded-full bg-ink/8 px-1.5 py-0.5 text-[0.6875rem]">{polls.length}</span>}
-            </button>
-          ))}
+        <div className="px-4 pt-4 sm:px-6">
+          <div className="flex gap-1 overflow-x-auto rounded-full border border-ink/10 bg-screen-2 p-1" role="tablist" aria-label="Room sections">
+            {TABS.map((name) => (
+              <button
+                key={name}
+                type="button"
+                role="tab"
+                aria-selected={tab === name}
+                onClick={() => setTab(name)}
+                className={`whitespace-nowrap rounded-full px-4 py-2 font-display text-sm font-medium transition-all active:scale-[0.97] ${
+                  tab === name ? "bg-ink text-paper shadow-sm" : "text-ink/55 hover:text-ink"
+                }`}
+              >
+                {name}
+                {name === "Chat" && messages.length > 0 && <span className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[0.6875rem] ${tab === name ? "bg-lime text-lime-ink" : "bg-ink/10"}`}>{messages.length}</span>}
+                {name === "Polls" && polls.length > 0 && <span className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[0.6875rem] ${tab === name ? "bg-lime text-lime-ink" : "bg-ink/10"}`}>{polls.length}</span>}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="px-4 pb-6 pt-5 sm:px-6">
+        <div key={tab} className="tab-panel px-4 pb-6 pt-5 sm:px-6">
           {tab === "Shared" && me && (
             <SharedTab
               room={room} me={me} items={items} expired={expired} isHost={isHost}
@@ -641,7 +657,7 @@ export function CircleRoomPage() {
 
       <input ref={fileInputRef} type="file" className="sr-only" aria-label="Choose a file to share" onChange={onFileChosen} />
       {uploadState && (
-        <div className="screen fixed bottom-5 left-5 z-50 max-w-xs p-4" role="status">
+        <div className="screen dialog-in fixed bottom-5 left-5 z-50 max-w-xs p-4" role="status">
           <p className="truncate font-display text-sm font-medium text-ink">Uploading {uploadState.name}</p>
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-ink/10">
             <div className="h-full bg-lime transition-[width] duration-300" style={{ width: `${uploadState.progress}%` }} />
@@ -651,15 +667,15 @@ export function CircleRoomPage() {
       )}
 
       {showQr && (
-        <div className="fixed inset-0 z-[70] flex items-end justify-center bg-night/60 p-4 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-label="Invitation QR code">
-          <div className="screen w-full max-w-sm p-6 text-center">
+        <div className="dialog-backdrop fixed inset-0 z-[70] flex items-end justify-center bg-night/60 p-4 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-label="Invitation QR code">
+          <div className="screen dialog-in w-full max-w-sm p-6 text-center">
             <div className="flex items-start justify-between">
               <h2 className="display-3 text-left text-ink">Scan to join</h2>
               <button type="button" onClick={() => setShowQr(false)} aria-label="Close QR code" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 text-ink">
                 <X aria-hidden="true" className="h-4 w-4" />
               </button>
             </div>
-            <div className="mt-5 flex justify-center">
+            <div className="qr-pop mt-5 flex justify-center">
               {inviteUrl ? <QrImage value={inviteUrl} /> : <p className="text-ink/60">No invitation link is available in this session.</p>}
             </div>
             <p className="mt-4 break-all font-mono text-[0.6875rem] leading-relaxed text-ink/55">{inviteUrl}</p>
@@ -674,8 +690,8 @@ export function CircleRoomPage() {
       )}
 
       {showSettings && (
-        <div className="fixed inset-0 z-[70] flex items-end justify-center bg-night/60 p-4 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-label="Room settings">
-          <div className="screen w-full max-w-md p-6">
+        <div className="dialog-backdrop fixed inset-0 z-[70] flex items-end justify-center bg-night/60 p-4 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-label="Room settings">
+          <div className="screen dialog-in w-full max-w-md p-6">
             <div className="flex items-start justify-between">
               <h2 className="display-3 text-ink">Room settings</h2>
               <button type="button" onClick={() => setShowSettings(false)} aria-label="Close settings" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 text-ink">
@@ -777,7 +793,8 @@ function SharedTab({
 
       {items.length === 0 ? (
         <div className="mt-8 rounded-[10px] border border-dashed border-ink/20 px-5 py-10 text-center">
-          <h3 className="display-3 text-ink">Nothing shared yet</h3>
+          <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-lime/25 text-ink"><Upload aria-hidden="true" className="h-5 w-5" /></span>
+          <h3 className="display-3 mt-4 text-ink">Nothing shared yet</h3>
           <p className="mx-auto mt-2 max-w-[44ch] text-ink/65">Share the first file, link or note and everyone in the room will see it here.</p>
           <button type="button" className="btn btn-primary mt-5 !px-4 !py-2.5 text-sm" disabled={!canPost} onClick={onUploadClick}>
             <Plus aria-hidden="true" className="h-4 w-4" /> Share the first item
@@ -785,8 +802,8 @@ function SharedTab({
         </div>
       ) : (
         <ul className="mt-6 space-y-2.5" aria-label="Shared items">
-          {items.map((item) => (
-            <li key={item.id} className="screen-sunken flex items-start gap-3 px-4 py-3.5">
+          {items.map((item, itemIndex) => (
+            <li key={item.id} style={{ animationDelay: `${Math.min(itemIndex, 8) * 55}ms` }} className="screen-sunken list-item flex items-start gap-3 px-4 py-3.5 transition-transform hover:-translate-y-px">
               <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[7px] border border-ink/10 bg-screen text-ink/70">
                 <ItemIcon kind={item.kind} />
               </span>
@@ -911,10 +928,10 @@ function ChatTab({
             <p className="mt-1 text-ink/60">Say hello, or drop the first useful thing here.</p>
           </div>
         ) : (
-          messages.map((message) => {
+          messages.map((message, messageIndex) => {
             const mine = message.authorUserId === me.id;
             return (
-              <div key={message.id} className={`flex gap-2.5 ${mine ? "flex-row-reverse" : ""}`}>
+              <div key={message.id} style={{ animationDelay: `${Math.min(messageIndex, 6) * 60}ms` }} className={`chat-in flex gap-2.5 ${mine ? "flex-row-reverse" : ""}`}>
                 <Avatar initials={initials(message.authorName)} tone={mine ? "lime" : "paper"} className="h-8 w-8 shrink-0 text-[10px]" />
                 <div className={`max-w-[80%] rounded-[12px] border px-3.5 py-2.5 ${mine ? "border-lime/50 bg-lime/15" : "border-ink/10 bg-screen-2"}`}>
                   <p className="font-mono text-[0.625rem] tracking-wide text-ink/45">{message.authorName} · {new Date(message.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</p>
@@ -958,10 +975,10 @@ function PeopleTab({ participants, me, isHost, presenceNames, onRemove }: {
   return (
     <div>
       <ul className="divide-y divide-ink/8" aria-label="People in this room">
-        {participants.map((p) => {
+        {participants.map((p, personIndex) => {
           const online = presenceNames.includes(p.displayName) || p.userId === me.id;
           return (
-            <li key={p.id} className="flex items-center gap-3 py-3.5">
+            <li key={p.id} style={{ animationDelay: `${Math.min(personIndex, 8) * 55}ms` }} className="list-item flex items-center gap-3 py-3.5">
               <Avatar initials={initials(p.displayName)} tone={p.role === "host" ? "lime" : "paper"} className="h-9 w-9 text-[11px]" />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-display text-[0.9375rem] font-medium text-ink">
@@ -972,7 +989,7 @@ function PeopleTab({ participants, me, isHost, presenceNames, onRemove }: {
                 </p>
               </div>
               <span className={`inline-flex items-center gap-1.5 font-mono text-[0.6875rem] ${online ? "text-emerald-600" : "text-ink/40"}`} aria-label={online ? "Online" : "Away"}>
-                <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${online ? "bg-emerald-500" : "bg-ink/25"}`} />
+                <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${online ? "presence-dot bg-emerald-500" : "bg-ink/25"}`} />
                 {online ? "Online" : "Away"}
               </span>
               {isHost && p.userId !== me.id && (
@@ -1080,10 +1097,10 @@ function PollsTab({
         {polls.length === 0 ? (
           <p className="rounded-[10px] border border-dashed border-ink/20 px-5 py-8 text-center text-ink/60">No polls yet. Ask the room when you need a quick decision.</p>
         ) : (
-          polls.map((poll) => {
+          polls.map((poll, pollIndex) => {
             const total = poll.options.reduce((sum, o) => sum + o.votes, 0);
             return (
-              <article key={poll.id} className="screen-sunken p-5">
+              <article key={poll.id} style={{ animationDelay: `${Math.min(pollIndex, 6) * 70}ms` }} className="screen-sunken list-item p-5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <h4 className="font-display text-[1.0625rem] font-semibold tracking-tight text-ink">{poll.question}</h4>
@@ -1115,7 +1132,7 @@ function PollsTab({
                           option.votedByMe ? "border-lime bg-lime/20" : "border-ink/12 bg-screen hover:border-ink/35"
                         } disabled:cursor-not-allowed disabled:opacity-70`}
                       >
-                        <span aria-hidden="true" className="absolute inset-y-0 left-0 bg-ink/6" style={{ width: `${pct}%` }} />
+                        <span aria-hidden="true" className="poll-bar absolute inset-y-0 left-0 bg-lime/35" style={{ width: `${pct}%` }} />
                         <span className="relative flex items-center justify-between gap-3">
                           <span className="inline-flex items-center gap-2 font-display text-[0.9375rem] font-medium text-ink">
                             {option.label}

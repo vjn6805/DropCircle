@@ -132,7 +132,7 @@ export function Nav() {
         <div
           ref={panelRef}
           id="mobile-nav"
-          className="max-h-[calc(100dvh-4rem)] min-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink/10 bg-paper px-5 pb-10 pt-4 lg:hidden"
+          className="menu-in max-h-[calc(100dvh-4rem)] min-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink/10 bg-paper px-5 pb-10 pt-4 lg:hidden"
         >
           <nav aria-label="Mobile" className="flex flex-col">
             {links.map((link) => (

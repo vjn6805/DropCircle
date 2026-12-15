@@ -227,6 +227,7 @@ scripts/security-check.mjs secret/RLS scanner
 
 | Guide | For |
 | --- | --- |
+| [docs/YOUR_SETUP_GUIDE.md](docs/YOUR_SETUP_GUIDE.md) | Plain step-by-step: accounts to create, keys to copy, where each key goes |
 | [docs/ENVIRONMENT_SETUP.md](docs/ENVIRONMENT_SETUP.md) | First-time Supabase/Vercel/Razorpay setup, every key explained |
 | [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md) | Backend services in depth |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System design and decisions |
