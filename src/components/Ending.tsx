@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Wordmark } from "./Nav";
 
@@ -13,13 +14,13 @@ export function FinalCta() {
             <p className="lede max-w-[28ch] text-lime-ink/75">
               Everything worth sharing. One temporary space.
             </p>
-            <a href="#demo" className="btn btn-night group mt-6">
-              Explore DropCircle
+            <Link to="/app/create" className="btn btn-night group mt-6">
+              Create a Circle
               <ArrowUpRight
                 aria-hidden="true"
                 className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               />
-            </a>
+            </Link>
           </div>
         </div>
       </div>
@@ -100,7 +101,7 @@ export function Footer() {
           <div className="space-y-1.5 sm:text-right">
             <p className="tag-xs text-day/40">Status</p>
             <p className="text-[0.875rem] leading-relaxed text-day/50">
-              Phase 1 — brand and landing page. No live rooms yet.
+              Live — create a Circle and share its QR code.
             </p>
           </div>
         </div>

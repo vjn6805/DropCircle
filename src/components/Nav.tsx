@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "../theme";
 
@@ -87,12 +88,18 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href="#pricing"
+          <Link
+            to="/pricing"
             className="hidden rounded-full border border-ink/20 px-4 py-2 font-display text-[0.8125rem] font-medium tracking-[-0.01em] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper sm:inline-flex"
           >
             Explore plans
-          </a>
+          </Link>
+          <Link
+            to="/app/create"
+            className="hidden rounded-full bg-ink px-4 py-2 font-display text-[0.8125rem] font-semibold tracking-[-0.01em] text-paper transition-colors hover:bg-lime hover:text-ink md:inline-flex"
+          >
+            Create a Circle
+          </Link>
           <button
             type="button"
             onClick={toggle}

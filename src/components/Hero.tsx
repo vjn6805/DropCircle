@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowRight, Check, Timer } from "lucide-react";
 import { Avatar, AvatarStack, FileRow, LinkRow, NoteBlock } from "./RoomMocks";
 import { QrMark } from "./QrMark";
@@ -333,15 +334,15 @@ export function Hero() {
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3" data-hero-fade>
-              <a href="#how-it-works" className="btn btn-primary group">
-                See how it works
+              <Link to="/app/create" className="btn btn-primary group">
+                Create a Circle
                 <ArrowRight
                   aria-hidden="true"
                   className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
                 />
-              </a>
-              <a href="#pricing" className="btn btn-ghost">
-                Explore plans
+              </Link>
+              <a href="#how-it-works" className="btn btn-ghost">
+                See how it works
               </a>
             </div>
 

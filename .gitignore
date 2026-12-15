@@ -2,4 +2,12 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.env.local
+.env.production
+.env.*.local
 .DS_Store
+supabase/.branches
+supabase/.temp
+test-results
+playwright-report

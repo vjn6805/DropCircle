@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import { plans } from "../content";
 
@@ -99,7 +100,7 @@ export function Pricing() {
                   plan.featured ? "text-day/50" : "text-ink/50"
                 }`}
               >
-                opens at launch
+                <Link to="/pricing" className="link-underline">See plans</Link>
               </p>
             </div>
           ))}
